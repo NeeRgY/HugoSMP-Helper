@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "hugohelper",
+  "version": "${version}",
+  "name": "HugoSMP Helper",
+  "description": "Inoffizielle Mod fuer HugoSMP: Wertanzeige, HUD, AH- und Order-Preise, Chatfilter und Autosell.",
+  "authors": ["NeRgY"],
+  "contact": {
+    "homepage": "https://modrinth.com/project/hugosmp-helper",
+    "sources": "https://github.com/NeeRgY/HugoSMP-Helper"
+  },
+  "license": "LicenseRef-All-Rights-Reserved",
+  "icon": "assets/hugohelper/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["de.hugohelper.HugoHelper"] },
+  "mixins": ["hugohelper.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~${minecraft}", "java": ">=25", "fabric-api": "*" }
+}

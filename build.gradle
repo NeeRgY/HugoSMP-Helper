@@ -1,0 +1,48 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"hugohelper" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// Die wenigen versionsabhaengigen Klassen liegen je Minecraft-Version getrennt.
+sourceSets.client.java.srcDir(project.minecraft_version.startsWith("26.3") ? "src/compat/26.3" : "src/compat/26.4")
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	def minecraft = project.minecraft_version
+	inputs.property "version", version
+	inputs.property "minecraft", minecraft
+	filesMatching("fabric.mod.json") { expand "version": version, "minecraft": minecraft }
+}
+
+// Die Minecraft-Version gehoert in den Dateinamen: hugosmp-helper-1.0.0+26.3.jar
+tasks.named("jar") {
+	archiveVersion = "${project.version}+${project.minecraft_version}"
+	from("LICENSE.txt") { rename { "LICENSE_hugosmp-helper.txt" } }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = "UTF-8"
+}
+
+base {
+	archivesName = "hugosmp-helper"
+}
+
+// Ausserhalb von OneDrive bauen, sonst werden Dateien beim Bauen gesperrt.
+layout.buildDirectory = file("${System.getProperty("user.home")}/hugomod-tools/build/hugohelper-${project.minecraft_version}")
