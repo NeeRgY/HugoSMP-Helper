@@ -1,0 +1,1 @@
+# HugoSMP-Helper
